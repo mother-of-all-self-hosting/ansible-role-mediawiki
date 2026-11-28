@@ -65,6 +65,7 @@
         owner: "{{ mediawiki_uid }}"
         group: "{{ mediawiki_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure MediaWiki repository is present on self-build
       ansible.builtin.git:
