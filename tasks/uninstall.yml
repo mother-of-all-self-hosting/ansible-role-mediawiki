@@ -59,7 +59,7 @@
           community.docker.docker_network:
             name: "{{ mediawiki_container_network }}"
             state: absent
-          register: mediawiki_network_deletion_result
+          register: mediawiki_network_deletion_result_ansible_module
 
         - name: Ensure MediaWiki container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -67,9 +67,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ mediawiki_container_network }}
-          register: mediawiki_network_deletion_result
-          changed_when: mediawiki_container_network in mediawiki_network_deletion_result.stdout
-          failed_when: mediawiki_network_deletion_result.rc != 0 and 'not found' not in mediawiki_network_deletion_result.stderr
+          register: mediawiki_network_deletion_result_command
+          changed_when: mediawiki_container_network in mediawiki_network_deletion_result_command.stdout
+          failed_when: mediawiki_network_deletion_result_command.rc != 0 and 'not found' not in mediawiki_network_deletion_result_command.stderr
 
 - name: Check existence of MediaWiki local data path
   ansible.builtin.stat:
