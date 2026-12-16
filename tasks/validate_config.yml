@@ -26,6 +26,12 @@
     - mediawiki_database_type
     - mediawiki_config_sitename
 
+- name: Fail if MediaWiki architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ mediawiki_architecture }}`) which is not currently supported.
+  when: "mediawiki_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le']"
+
 - name: Fail if MediaWiki database type is invalid
   ansible.builtin.fail:
     msg: >-

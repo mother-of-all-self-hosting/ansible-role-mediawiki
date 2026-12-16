@@ -37,6 +37,8 @@ mediawiki_sites_path: "{{ mediawiki_data_path }}/sites"
 # renovate: datasource=docker depName=mediawiki
 mediawiki_version: 1.46.2
 
+mediawiki_architecture: amd64
+
 mediawiki_uid: ""
 mediawiki_gid: ""
 
